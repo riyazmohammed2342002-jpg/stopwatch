@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #020617 0%, #000000 100%);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e0f7fa;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(25px);
+  border-radius: 20px;
+  padding: 40px 30px 60px 30px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4),
+              0 0 60px rgba(0, 128, 255, 0.3);
+  width: 95%;
+  max-width: 700px;
+  text-align: center;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(5px); }
+}
+
+.heading {
+  color: #7df9ff;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+  text-shadow: 0 0 15px #00eaff, 0 0 30px #007fff;
+  letter-spacing: 2px;
+}
+
+.timer-Display {
+  font-size: 5rem;
+  font-weight: bold;
+  padding: 25px;
+  border-radius: 15px;
+  color: #7df9ff;
+  background: rgba(0, 255, 255, 0.05);
+  box-shadow: 0 0 25px #00eaff, inset 0 0 10px #0048ff;
+  margin-bottom: 25px;
+  text-align: center;
+  text-shadow: 0 0 15px #00eaff, 0 0 40px #007fff;
+}
+
+.laps {
+  list-style: none;
+  color: #e0f7fa;
+  max-height: 140px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.laps li {
+  padding: 6px 12px;
+  margin: 4px auto;
+  border-radius: 8px;
+  width: fit-content;
+  background: rgba(0, 255, 231, 0.1);
+  color: #7df9ff;
+  box-shadow: 0 0 10px #00eaff, inset 0 0 5px #007fff;
+  animation: lapFlash 0.5s ease-out;
+  font-weight: 500;
+}
+
+@keyframes lapFlash {
+  0% { transform: scale(1.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.stars {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  bottom: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.stars::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  background-size: cover;
+  opacity: 0.15;
+  animation: moveStars 40s linear infinite;
+}
+
+@keyframes moveStars {
+  0% { background-position: 0 0; }
+  100% { background-position: 1500px 1500px; }
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+
+.buttons button {
+  background: linear-gradient(145deg, #0a192f, #0d2137);
+  border: 2px solid #00eaff;
+  color: #7df9ff;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 234, 255, 0.5),
+              inset 0 0 10px rgba(0, 128, 255, 0.3);
+}
+
+.buttons button:hover {
+  background: linear-gradient(145deg, #00eaff, #007fff);
+  color: #0a0a0a;
+  box-shadow: 0 0 20px #00eaff, 0 0 40px #007fff;
+  transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

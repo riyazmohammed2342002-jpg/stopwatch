@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨ Magical Stopwatch</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <div class="container">
+    <h1 class="heading">
+      <span class="icon">⏱️</span> Magical Stopwatch
+    </h1>
+
+    <div class="timer-Display">00 : 00 : 00 : 00</div>
+
+    <ul class="laps"></ul>
+
+    <div class="buttons">
+      <button onclick="start()">Start</button>
+      <button onclick="pause()">Pause</button>
+      <button onclick="reset()">Reset</button>
+      <button onclick="restart()">Restart</button>
+      <button onclick="lap()">Lap</button>
+      <button onclick="resetLap()">Reset Laps</button>
+    </div>
+
+    <p class="footer">Made with ❤️ by Riyaz</p>
+  </div>
+</body>
+</html>
